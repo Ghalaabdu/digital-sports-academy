@@ -1,7 +1,7 @@
 <div align="center">
 
-# 🏃‍♀️ أكاديمية الرياضة الرقمية
-### Digital Sports Academy
+# أكاديمية ث٣٥ التقنية الرياضية
+### TH35 Sports Tech Academy
 
 **منصة رياضية مدرسية ذكية تدمج التربية البدنية بالذكاء الاصطناعي — لطالبات المرحلة الثانوية**
 <br>
@@ -14,7 +14,7 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-15_passing-brightgreen)
 
-**[🔗 جرّب النسخة التجريبية · Live Demo](#-النسخة-التجريبية--live-demo)** &nbsp;·&nbsp; **[⚙️ التشغيل · Setup](SETUP.md)**
+**[🔗 جرّب النسخة التجريبية · Live Demo](https://ghalaabdu.github.io/digital-sports-academy/)** &nbsp;·&nbsp; **[⚙️ التشغيل · Setup](SETUP.md)**
 
 <img src="screenshots/01-home.jpg" alt="الواجهة الرئيسية" width="900">
 
@@ -24,7 +24,7 @@
 
 ## 👩‍💻 المطوّرة · Developer
 
-**غلا عبدالله — Ghala Abdullah**
+**غلا عبدالله — Ghala Abdullah** &nbsp;·&nbsp; [![GitHub](https://img.shields.io/badge/GitHub-Ghalaabdu-181717?logo=github)](https://github.com/Ghalaabdu)
 
 صمّمتُ وطوّرتُ هذه المنصة **بالكامل بشكل مستقل** كمشروع عمل حر لعميل (مدرسة ثانوية)، من تحليل المتطلبات إلى التصميم والتطوير والاختبار والتسليم.
 
@@ -108,7 +108,9 @@ iPhone Shortcut ──Bearer token──────────►┘     (dail
 
 ## 🔗 النسخة التجريبية · Live Demo
 
-مجلد [`docs/`](docs/) يحتوي نسخة واجهة مستقلة تعمل بدون خادم (البيانات في المتصفح فقط)، منشورة عبر **GitHub Pages**.
+مجلد [`docs/`](docs/) يحتوي نسخة واجهة مستقلة تعمل بدون خادم (البيانات في المتصفح فقط)، منشورة عبر **GitHub Pages**:
+
+👉 **https://ghalaabdu.github.io/digital-sports-academy/**
 
 *The [`docs/`](docs/) folder contains a standalone, serverless demo of the UI deployed with GitHub Pages.*
 
@@ -117,7 +119,7 @@ iPhone Shortcut ──Bearer token──────────►┘     (dail
 ## ⚙️ التشغيل · Getting Started
 
 ```bash
-git clone https://github.com/<username>/digital-sports-academy.git
+git clone https://github.com/Ghalaabdu/digital-sports-academy.git
 cd digital-sports-academy
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt

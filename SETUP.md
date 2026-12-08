@@ -1,4 +1,4 @@
-# أكاديمية الرياضة الرقمية — الخادم (Django + PostgreSQL)
+# أكاديمية ث٣٥ التقنية الرياضية — الخادم (Django + PostgreSQL)
 
 خادم المنصة الكامل مع الواجهة. يشمل:
 
@@ -61,7 +61,7 @@ python manage.py runserver
    ```
    EMAIL_HOST_USER=sports.academy.school@gmail.com
    EMAIL_HOST_PASSWORD=الـ16 حرفاً بدون مسافات
-   DEFAULT_FROM_EMAIL=أكاديمية الرياضة الرقمية <sports.academy.school@gmail.com>
+   DEFAULT_FROM_EMAIL=أكاديمية ث٣٥ التقنية الرياضية <sports.academy.school@gmail.com>
    ```
 
 إذا تركتِ `EMAIL_HOST_USER` فارغاً، لا تُرسل الرسائل بل **تُطبع في نافذة الطرفية**. هذا مفيد للتجربة.

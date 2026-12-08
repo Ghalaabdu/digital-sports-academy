@@ -13,7 +13,8 @@ from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.core.files.images import get_image_dimensions
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Sum
-from django.http import FileResponse, Http404, JsonResponse
+from django.utils.html import escape
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt, ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
@@ -117,7 +118,14 @@ def index(request):
     path = settings.BASE_DIR / "frontend" / "index.html"
     if not path.exists():
         raise Http404("frontend/index.html غير موجود")
-    return FileResponse(open(path, "rb"), content_type="text/html; charset=utf-8")
+    html = path.read_text(encoding="utf-8")
+    name = escape(settings.SUPERVISOR_NAME.strip())
+    if name:  # اسم المعلمة المشرفة يأتي من إعدادات الخادم ولا يُحفظ في الكود العام
+        html = (html
+                .replace("<!--SUPERVISOR_HERO-->", '\n      <p class="text-sm font-bold text-fg-3 flex items-center justify-center lg:justify-start gap-1.5"><i data-lucide="user-round-check" class="w-4 h-4 text-neon"></i> إشراف: <span class="text-white">%s</span></p>' % name)
+                .replace("<!--SUPERVISOR_ABOUT-->", ' <b class="text-fg-2">أ. %s</b>' % name)
+                .replace("<!--SUPERVISOR_FOOTER-->", '\n        <p class="text-xs text-fg-6 mb-2"><b class="text-fg-4">إشراف:</b> %s</p>' % name))
+    return HttpResponse(html, content_type="text/html; charset=utf-8")
 
 
 # ---------------------------------------------------------------- المصادقة

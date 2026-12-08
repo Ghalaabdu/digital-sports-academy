@@ -13,8 +13,8 @@ from .models import EmailCode
 log = logging.getLogger("core")
 
 SUBJECTS = {
-    EmailCode.VERIFY: "رمز تأكيد حسابكِ في أكاديمية الرياضة الرقمية",
-    EmailCode.RESET: "رمز إعادة تعيين كلمة المرور — أكاديمية الرياضة الرقمية",
+    EmailCode.VERIFY: "رمز تأكيد حسابكِ في أكاديمية ث٣٥ التقنية الرياضية",
+    EmailCode.RESET: "رمز إعادة تعيين كلمة المرور — أكاديمية ث٣٥ التقنية الرياضية",
 }
 
 

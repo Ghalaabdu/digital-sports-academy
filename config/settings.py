@@ -1,5 +1,5 @@
 """
-إعدادات خادم «أكاديمية الرياضة الرقمية».
+إعدادات خادم «أكاديمية ث٣٥ التقنية الرياضية».
 كل القيم الحساسة تُقرأ من ملف .env (انظري .env.example).
 """
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / ".env", override=True)
 
 # Python المثبّت من python.org على الماك لا يحمل شهادات SSL — نستخدم حزمة certifi
 try:
@@ -141,11 +141,17 @@ CODE_RESEND_SECONDS = 60
 CODE_MAX_ATTEMPTS = 5
 
 # ---------- Gemini ----------
+# اسم المعلمة المشرفة يظهر في الواجهة (اتركيه فارغاً لإخفائه)
+SUPERVISOR_NAME = env("SUPERVISOR_NAME", "")
+
 GEMINI_API_KEY = env("GEMINI_API_KEY")
-GEMINI_MODEL = env("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_MODEL = env("GEMINI_MODEL", "gemini-3.5-flash-lite")
 # بدائل تُجرَّب تلقائياً إذا كان النموذج الأساسي مضغوطاً أو غير متاح
-GEMINI_FALLBACK_MODELS = env_list("GEMINI_FALLBACK_MODELS") or ["gemini-3.8-flash", "gemini-3.7-flash"]
+GEMINI_FALLBACK_MODELS = env_list("GEMINI_FALLBACK_MODELS") or [
+    "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"]
 GEMINI_TIMEOUT_MS = int(env("GEMINI_TIMEOUT_MS", "20000"))
+GEMINI_TOTAL_BUDGET_S = int(env("GEMINI_TOTAL_BUDGET_S", "60"))  # أقصى انتظار للطالبة قبل الرد الاحتياطي
+GEMINI_THINKING_LEVEL = env("GEMINI_THINKING_LEVEL", "LOW")  # MINIMAL/LOW/MEDIUM/HIGH أو فارغ لتعطيله
 
 # ---------- الخطوات ----------
 STEPS_REQUIRE_PROOF = env_bool("STEPS_REQUIRE_PROOF", True)

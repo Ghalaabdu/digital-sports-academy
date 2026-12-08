@@ -8,6 +8,7 @@ __pycache__/
 
 # قاعدة البيانات المحلية والملفات المرفوعة
 db.sqlite3
+*.sqlite3
 media/*
 !media/.gitkeep
 staticfiles/
@@ -17,3 +18,12 @@ setup_log.txt
 test_log.txt
 connections_log.txt
 .DS_Store
+
+# ملفات مساعدة محلية
+_to_delete/
+*_log.txt
+gemini_probe.txt
+frontend/index_old_design.html
+probe_gemini.command
+remove_demo_data.command
+rerun_tests.command

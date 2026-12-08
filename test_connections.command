@@ -15,7 +15,7 @@ from django.contrib.auth import get_user_model
 from core.gemini import ask_coach, model_chain
 print("== EMAIL")
 try:
-    send_mail("اختبار — أكاديمية الرياضة الرقمية", "رسالة اختبار من المنصة ✅", settings.DEFAULT_FROM_EMAIL, [settings.EMAIL_HOST_USER])
+    send_mail("اختبار — أكاديمية ث٣٥ التقنية الرياضية", "رسالة اختبار من المنصة ✅", settings.DEFAULT_FROM_EMAIL, [settings.EMAIL_HOST_USER])
     print("EMAIL: OK")
 except Exception as e:
     print("EMAIL: FAIL", type(e).__name__, str(e)[:200])

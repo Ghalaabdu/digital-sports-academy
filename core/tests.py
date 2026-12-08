@@ -46,7 +46,19 @@ class FlowTests(TestCase):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
         self.assertIn("csrftoken", r.cookies)
-        self.assertIn("أكاديمية الرياضة الرقمية", b"".join(r.streaming_content).decode())
+        html = r.content.decode()
+        self.assertIn("أكاديمية ث٣٥ التقنية الرياضية", html)
+
+    @override_settings(SUPERVISOR_NAME="معلمة <تجربة>")
+    def test_index_shows_supervisor_from_settings(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn("إشراف: <span class=\"text-white\">معلمة &lt;تجربة&gt;</span>", html)
+        self.assertNotIn("<!--SUPERVISOR_", html)
+
+    @override_settings(SUPERVISOR_NAME="")
+    def test_index_hides_supervisor_when_unset(self):
+        html = self.client.get("/").content.decode()
+        self.assertNotIn("إشراف: <span", html)
 
     def test_csrf_enforced_and_header_works(self):
         c = Client(enforce_csrf_checks=True)
@@ -219,6 +231,20 @@ class FlowTests(TestCase):
         self.assertTrue(r.json()["live"], r.content)
         used = [c.kwargs["model"] for c in fake.models.generate_content.call_args_list]
         self.assertEqual(used, ["busy-model", "backup-model"])
+
+    @override_settings(GEMINI_API_KEY="test-key", GEMINI_MODEL="busy-model", GEMINI_FALLBACK_MODELS=["gone-model"])
+    def test_ai_trainer_retries_after_all_models_busy(self):
+        from google.genai import errors
+        self.register_and_verify()
+        fake = mock.MagicMock()
+        busy = errors.ServerError(503, {"error": {"code": 503, "message": "high demand", "status": "UNAVAILABLE"}})
+        gone = errors.ClientError(404, {"error": {"code": 404, "message": "not found", "status": "NOT_FOUND"}})
+        fake.models.generate_content.side_effect = [busy, gone, mock.MagicMock(text="ردّ بعد إعادة المحاولة")]
+        with mock.patch("google.genai.Client", return_value=fake), mock.patch("core.gemini.time.sleep"):
+            r = self.post("/api/ai-trainer/", {"message": "سؤال"})
+        self.assertTrue(r.json()["live"], r.content)
+        used = [c.kwargs["model"] for c in fake.models.generate_content.call_args_list]
+        self.assertEqual(used, ["busy-model", "gone-model", "busy-model"])
 
     # ---------------- لوحة الإدارة
     def test_admin_pages_load(self):
